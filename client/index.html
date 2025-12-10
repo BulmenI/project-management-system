@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система управления проектами</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-tasks"></i>
+                <span>ProjectManager</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" data-page="dashboard"><i class="fas fa-home"></i> Дашборд</a>
+                <a href="#" data-page="projects"><i class="fas fa-project-diagram"></i> Проекты</a>
+                <a href="#" data-page="tasks"><i class="fas fa-list-check"></i> Задачи</a>
+                <a href="#" data-page="analytics"><i class="fas fa-chart-line"></i> Аналитика</a>
+                <!-- В разделе навигации, замените блок user-menu на: -->
+<div class="user-menu" id="userMenu">
+    <span id="username">Гость</span>
+    <i class="fas fa-user-circle"></i>
+    <div class="user-dropdown" id="userDropdown">
+        <a href="#" id="profileBtn"><i class="fas fa-user"></i> Профиль</a>
+        <a href="#" id="settingsBtn"><i class="fas fa-cog"></i> Настройки</a>
+        <div class="dropdown-divider"></div>
+        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+    </div>
+</div>
+            </nav>
+        </header>
+
+        <!-- Основное содержимое -->
+        <main class="main-content">
+            <!-- Страница логина -->
+            <div id="loginPage" class="page active">
+                <div class="login-container">
+                    <div class="login-card">
+                        <h2><i class="fas fa-sign-in-alt"></i> Вход в систему</h2>
+                        <div class="form-group">
+                            <label for="loginUsername">Имя пользователя:</label>
+                            <input type="text" id="loginUsername" placeholder="Введите имя пользователя">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Пароль:</label>
+                            <input type="password" id="loginPassword" placeholder="Введите пароль">
+                        </div>
+                        <button id="loginBtn" class="btn-primary">Войти</button>
+                        <div class="login-links">
+                            <a href="#" id="showRegister">Регистрация</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Страница регистрации -->
+            <div id="registerPage" class="page">
+                <div class="login-container">
+                    <div class="login-card">
+                        <h2><i class="fas fa-user-plus"></i> Регистрация</h2>
+                        <div class="form-group">
+                            <label for="regUsername">Имя пользователя:</label>
+                            <input type="text" id="regUsername" placeholder="Введите имя пользователя">
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email:</label>
+                            <input type="email" id="regEmail" placeholder="Введите email">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Пароль:</label>
+                            <input type="password" id="regPassword" placeholder="Введите пароль">
+                        </div>
+                        <div class="form-group">
+                            <label for="regRole">Роль:</label>
+                            <select id="regRole">
+                                <option value="developer">Разработчик</option>
+                                <option value="manager">Менеджер</option>
+                                <option value="admin">Администратор</option>
+                            </select>
+                        </div>
+                        <button id="registerBtn" class="btn-primary">Зарегистрироваться</button>
+                        <div class="login-links">
+                            <a href="#" id="showLogin">Войти в систему</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дашборд -->
+            <div id="dashboardPage" class="page">
+                <div class="dashboard-header">
+                    <h1><i class="fas fa-dashboard"></i> Дашборд</h1>
+                    <button class="btn-secondary" id="createProjectBtn">
+                        <i class="fas fa-plus"></i> Новый проект
+                    </button>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #4CAF50;">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalProjects">0</h3>
+                            <p>Активных проектов</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #2196F3;">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalTasks">0</h3>
+                            <p>Всего задач</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #FF9800;">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="completedTasks">0</h3>
+                            <p>Выполненных задач</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #F44336;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="overdueTasks">0</h3>
+                            <p>Просроченных задач</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="dashboard-section">
+                        <h2><i class="fas fa-chart-pie"></i> Статус задач по проектам</h2>
+                        <canvas id="projectStatusChart"></canvas>
+                    </div>
+                    <div class="dashboard-section">
+                        <h2><i class="fas fa-chart-bar"></i> Прогресс проектов</h2>
+                        <div id="projectProgressList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Проекты -->
+            <div id="projectsPage" class="page">
+                <div class="projects-header">
+                    <h1><i class="fas fa-project-diagram"></i> Проекты</h1>
+                    <button class="btn-primary" id="newProjectBtn">
+                        <i class="fas fa-plus"></i> Создать проект
+                    </button>
+                </div>
+
+                <div class="projects-grid" id="projectsList">
+                    <!-- Проекты будут загружены динамически -->
+                </div>
+            </div>
+
+            <!-- Задачи -->
+            <div id="tasksPage" class="page">
+                <div class="tasks-header">
+                    <h1><i class="fas fa-tasks"></i> Задачи</h1>
+                    <div class="task-controls">
+                        <select id="projectFilter" class="filter-select">
+                            <option value="">Все проекты</option>
+                        </select>
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">Все статусы</option>
+                            <option value="todo">К выполнению</option>
+                            <option value="in_progress">В работе</option>
+                            <option value="review">На проверке</option>
+                            <option value="done">Выполнено</option>
+                        </select>
+                        <button class="btn-primary" id="newTaskBtn">
+                            <i class="fas fa-plus"></i> Новая задача
+                        </button>
+                    </div>
+                </div>
+
+                <div class="kanban-board">
+                    <div class="kanban-column" data-status="todo">
+                        <div class="column-header">
+                            <h3>К выполнению</h3>
+                            <span class="task-count" id="todoCount">0</span>
+                        </div>
+                        <div class="tasks-container" id="todoTasks"></div>
+                    </div>
+                    <div class="kanban-column" data-status="in_progress">
+                        <div class="column-header">
+                            <h3>В работе</h3>
+                            <span class="task-count" id="inProgressCount">0</span>
+                        </div>
+                        <div class="tasks-container" id="inProgressTasks"></div>
+                    </div>
+                    <div class="kanban-column" data-status="review">
+                        <div class="column-header">
+                            <h3>На проверке</h3>
+                            <span class="task-count" id="reviewCount">0</span>
+                        </div>
+                        <div class="tasks-container" id="reviewTasks"></div>
+                    </div>
+                    <div class="kanban-column" data-status="done">
+                        <div class="column-header">
+                            <h3>Выполнено</h3>
+                            <span class="task-count" id="doneCount">0</span>
+                        </div>
+                        <div class="tasks-container" id="doneTasks"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Аналитика -->
+            <div id="analyticsPage" class="page">
+                <div class="analytics-header">
+                    <h1><i class="fas fa-chart-line"></i> Аналитика</h1>
+                    <div class="analytics-controls">
+                        <select id="analyticsProjectSelect" class="filter-select">
+                            <option value="">Выберите проект</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-chart-pie"></i> Распределение по приоритетам</h3>
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-chart-bar"></i> Выполнение задач</h3>
+                        <canvas id="completionChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-chart-area"></i> Прогресс проекта</h3>
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-users"></i> Производительность команды</h3>
+                        <div class="performance-list" id="performanceList"></div>
+                    </div>
+                </div>
+
+                <div class="analytics-table">
+                    <h3><i class="fas fa-table"></i> Сводная статистика</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Метрика</th>
+                                <th>Значение</th>
+                                <th>Изменение</th>
+                            </tr>
+                        </thead>
+                        <tbody id="analyticsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Модальные окна -->
+        <div id="modalOverlay" class="modal-overlay"></div>
+
+        <div id="projectModal" class="modal">
+            <div class="modal-content">
+                <h2><i class="fas fa-project-diagram"></i> Новый проект</h2>
+                <div class="form-group">
+                    <label for="projectName">Название проекта:</label>
+                    <input type="text" id="projectName" placeholder="Введите название проекта">
+                </div>
+                <div class="form-group">
+                    <label for="projectDescription">Описание:</label>
+                    <textarea id="projectDescription" rows="4" placeholder="Опишите проект"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeModal()">Отмена</button>
+                    <button class="btn-primary" id="saveProjectBtn">Создать проект</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="taskModal" class="modal">
+            <div class="modal-content">
+                <h2><i class="fas fa-tasks"></i> Новая задача</h2>
+                <div class="form-group">
+                    <label for="taskTitle">Название задачи:</label>
+                    <input type="text" id="taskTitle" placeholder="Введите название задачи">
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">Описание:</label>
+                    <textarea id="taskDescription" rows="4" placeholder="Опишите задачу"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskProject">Проект:</label>
+                        <select id="taskProject"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriority">Приоритет:</label>
+                        <select id="taskPriority">
+                            <option value="low">Низкий</option>
+                            <option value="medium" selected>Средний</option>
+                            <option value="high">Высокий</option>
+                            <option value="critical">Критический</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskAssignee">Исполнитель:</label>
+                        <select id="taskAssignee">
+                            <option value="">Не назначен</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDueDate">Срок выполнения:</label>
+                        <input type="date" id="taskDueDate">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="taskEstimate">Оценка (часы):</label>
+                    <input type="number" id="taskEstimate" min="1" value="8">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeModal()">Отмена</button>
+                    <button class="btn-primary" id="saveTaskBtn">Создать задачу</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="init.js"></script>
+</body>
+</html>
